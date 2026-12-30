@@ -1,4 +1,4 @@
-﻿# Modelling report
+# Modelling report
 
 ## Customer segments
 
@@ -45,3 +45,21 @@ Always predicting "no refund" gives 0.8938 test accuracy. Accuracy is a poor mea
 | Precision | Recall | F1 | ROC AUC |
 |---|---|---|---|
 | 0.2500 | 0.7059 | 0.3692 | 0.7976 |
+
+## Ensembles and cross-validation
+
+| Model | Precision | Recall | F1 | Test ROC AUC | CV ROC AUC mean | CV std |
+|---|---|---|---|---|---|---|
+| Logistic regression | 0.2500 | 0.7059 | 0.3692 | 0.7976 | 0.7634 | 0.0294 |
+| Random forest | 0.5676 | 0.2471 | 0.3443 | 0.7501 | 0.7443 | 0.0181 |
+| XGBoost | 0.4651 | 0.2353 | 0.3125 | 0.7149 | 0.7032 | 0.0184 |
+
+| Model | Train ROC AUC | CV ROC AUC | Gap |
+|---|---|---|---|
+| Logistic regression | 0.7928 | 0.7634 | 0.0294 |
+| Random forest | 1.0000 | 0.7443 | 0.2557 |
+| XGBoost | 1.0000 | 0.7032 | 0.2968 |
+
+- Logistic regression: the train-to-CV gap of 0.0294 does not suggest serious overfitting (rule used: gap above 0.05).
+- Random forest: the train-to-CV gap of 0.2557 suggests overfitting (rule used: gap above 0.05).
+- XGBoost: the train-to-CV gap of 0.2968 suggests overfitting (rule used: gap above 0.05).
