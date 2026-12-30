@@ -63,3 +63,16 @@ Always predicting "no refund" gives 0.8938 test accuracy. Accuracy is a poor mea
 - Logistic regression: the train-to-CV gap of 0.0294 does not suggest serious overfitting (rule used: gap above 0.05).
 - Random forest: the train-to-CV gap of 0.2557 suggests overfitting (rule used: gap above 0.05).
 - XGBoost: the train-to-CV gap of 0.2968 suggests overfitting (rule used: gap above 0.05).
+
+## Hyperparameter tuning
+
+Scoring metric: ROC AUC. It measures how well refunds are ranked above non-refunds at every threshold, so it is not inflated by the large no-refund class. The threshold is chosen separately using cost.
+
+Combinations evaluated: grid search 9, randomized search 20.
+
+| Model | Best parameters | CV ROC AUC | Precision | Recall | F1 | Test ROC AUC |
+|---|---|---|---|---|---|---|
+| Random forest (GridSearchCV) | {'max_depth': 4, 'min_samples_leaf': 1, 'n_estimators': 300} | 0.7721 | 0.2431 | 0.6235 | 0.3498 | 0.7879 |
+| XGBoost (RandomizedSearchCV) | {'subsample': 0.7, 'n_estimators': 200, 'max_depth': 2, 'learning_rate': 0.03, 'colsample_bytree': 0.7} | 0.7728 | 0.2366 | 0.6235 | 0.3430 | 0.7857 |
+
+**Champion: XGBoost (RandomizedSearchCV)**, the tuned model with the higher cross-validated ROC AUC (0.7728). Test scores were not used to choose it.
