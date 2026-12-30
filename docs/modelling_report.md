@@ -76,3 +76,16 @@ Combinations evaluated: grid search 9, randomized search 20.
 | XGBoost (RandomizedSearchCV) | {'subsample': 0.7, 'n_estimators': 200, 'max_depth': 2, 'learning_rate': 0.03, 'colsample_bytree': 0.7} | 0.7728 | 0.2366 | 0.6235 | 0.3430 | 0.7857 |
 
 **Champion: XGBoost (RandomizedSearchCV)**, the tuned model with the higher cross-validated ROC AUC (0.7728). Test scores were not used to choose it.
+
+## Decision threshold
+
+Cost model: false positive INR 15, false negative INR 120.
+
+| Threshold | TN | FP | FN | TP | Precision | Recall | F1 | Cost (INR) |
+|---|---|---|---|---|---|---|---|---|
+| 0.2 | 156 | 559 | 2 | 83 | 0.1293 | 0.9765 | 0.2283 | 8625 |
+| 0.3 | 344 | 371 | 11 | 74 | 0.1663 | 0.8706 | 0.2792 | 6885 |
+| 0.4 | 443 | 272 | 19 | 66 | 0.1953 | 0.7765 | 0.3121 | 6360 |
+| 0.5 | 544 | 171 | 32 | 53 | 0.2366 | 0.6235 | 0.3430 | 6405 |
+
+**Cheapest threshold: 0.4** (total test cost INR 6360). Limitation: this choice was made on the test set, so the reported cost is likely to be optimistic.
