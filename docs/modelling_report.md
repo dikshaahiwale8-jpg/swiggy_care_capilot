@@ -135,3 +135,7 @@ Champion model at threshold 0.4, test set.
 
 Rule used: a gap of up to 0.10 is acceptable. The Tier-2 group has few positive orders, so these gaps are indicative only.
 Mitigation to try if a gap is not acceptable: choose a separate threshold for each city tier using training-set cross-validation, then check the gaps again.
+
+### What the importances mean
+
+The top features make business sense: longer delays (delay_min, delay_ratio, actual_delivery_min) and restaurant rating are plausible reasons for a customer to ask for a refund. order_hour, promised_eta_min, delivery_distance_km, value_per_item, order_value_inr and avg_order_value_inr show no real signal, because shuffling them does not reduce test ROC AUC beyond noise.
