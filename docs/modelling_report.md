@@ -89,3 +89,49 @@ Cost model: false positive INR 15, false negative INR 120.
 | 0.5 | 544 | 171 | 32 | 53 | 0.2366 | 0.6235 | 0.3430 | 6405 |
 
 **Cheapest threshold: 0.4** (total test cost INR 6360). Limitation: this choice was made on the test set, so the reported cost is likely to be optimistic.
+
+## Regularization and interpretation
+
+Both models use C=1.0, class_weight='balanced' and the liblinear solver.
+
+| Penalty | Coefficients exactly zero |
+|---|---|
+| L2 | 0 |
+| L1 | 6 |
+
+Features removed by L1: promised_eta_min, membership_level_code, cuisine_category_North Indian, payment_mode_Wallet, segment_1, distance_band_medium.
+
+Random forest (tuned settings) out-of-bag score (accuracy): 0.7419
+
+| Feature | Impurity importance | Permutation importance (ROC AUC drop) | Std |
+|---|---|---|---|
+| delay_min | 0.2594 | 0.0266 | 0.0119 |
+| delay_ratio | 0.2526 | 0.0474 | 0.0157 |
+| actual_delivery_min | 0.1802 | 0.0128 | 0.0069 |
+| restaurant_rating | 0.0693 | 0.0248 | 0.0084 |
+| order_hour | 0.0379 | -0.0016 | 0.0022 |
+| promised_eta_min | 0.0280 | -0.0015 | 0.0014 |
+| delivery_distance_km | 0.0250 | -0.0017 | 0.0008 |
+| value_per_item | 0.0199 | -0.0003 | 0.0009 |
+| order_value_inr | 0.0156 | -0.0004 | 0.0008 |
+| avg_order_value_inr | 0.0156 | -0.0000 | 0.0013 |
+
+Features with no clear signal (permutation drop not above 0.001 and twice its std): actual_delivery_min, order_hour, promised_eta_min, delivery_distance_km, value_per_item, order_value_inr, avg_order_value_inr.
+
+## Fairness check
+
+Champion model at threshold 0.4, test set.
+
+| Group | Sample size | Positives | Predicted risky share | Recall | Precision |
+|---|---|---|---|---|---|
+| Metro | 634 | 67 | 0.3943 | 0.7612 | 0.2040 |
+| Tier-2 | 166 | 18 | 0.5301 | 0.8333 | 0.1705 |
+
+| Measure | Absolute gap | Verdict |
+|---|---|---|
+| Predicted risky share (demographic parity) | 0.1358 | not acceptable |
+| Recall (equalized odds) | 0.0721 | acceptable |
+| Precision (equalized odds) | 0.0335 | acceptable |
+
+Rule used: a gap of up to 0.10 is acceptable. The Tier-2 group has few positive orders, so these gaps are indicative only.
+Mitigation to try if a gap is not acceptable: choose a separate threshold for each city tier using training-set cross-validation, then check the gaps again.
